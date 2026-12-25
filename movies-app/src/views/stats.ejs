@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stats</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Movies per genre</h1>
+    <nav>
+      <a href="/">Back to movies</a>
+    </nav>
+  </header>
+
+  <main>
+    <% if (stats.length === 0) { %>
+      <p class="empty">No movies yet.</p>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th>Genre</th>
+            <th>Number of movies</th>
+            <th>Average rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% stats.forEach(function (row) { %>
+            <tr>
+              <td><%= row._id %></td>
+              <td><%= row.count %></td>
+              <td><%= row.avgRating === null ? '-' : row.avgRating.toFixed(1) %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    <% } %>
+  </main>
+</body>
+</html>

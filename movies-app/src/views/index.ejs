@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movies</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Movies</h1>
+    <nav>
+      <a href="/stats">Stats</a>
+      <% if (user.role === 'admin') { %>
+        <a href="/add">Add movie</a>
+      <% } %>
+      <span class="who">Hello, <%= user.name %></span>
+      <form action="/logout" method="POST" class="inline">
+        <button type="submit" class="btn secondary">Logout</button>
+      </form>
+    </nav>
+  </header>
+
+  <main>
+    <% if (movies.length === 0) { %>
+      <p class="empty">No movies yet.</p>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Genre</th>
+            <th>Year</th>
+            <th>Rating</th>
+            <% if (user.role === 'admin') { %><th>Actions</th><% } %>
+          </tr>
+        </thead>
+        <tbody>
+          <% movies.forEach(function (movie) { %>
+            <tr>
+              <td><%= movie.title %></td>
+              <td><%= movie.genre %></td>
+              <td><%= movie.year %></td>
+              <td><%= movie.rating %></td>
+              <% if (user.role === 'admin') { %>
+                <td class="actions">
+                  <a href="/edit/<%= movie._id %>" class="btn">Edit</a>
+                  <form action="/delete/<%= movie._id %>?_method=DELETE" method="POST" class="inline"
+                        onsubmit="return confirm('Delete this movie?');">
+                    <button type="submit" class="btn danger">Delete</button>
+                  </form>
+                </td>
+              <% } %>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    <% } %>
+  </main>
+</body>
+</html>
